@@ -548,3 +548,9 @@ body {
     grid-template-columns: repeat(2, minmax(4.5rem, 6rem));
   }
 }
+
+.bio a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
