@@ -135,10 +135,7 @@
       resources: {
         items: [
           ["People Whose Articles I Religiously Read",
-           "<ul><li><a href=\"https://x.com/aadilpickle\" target=\"_blank\" rel=\"noopener\">Aadil Pickle</a> - Writing about the brilliant people in SF through <a href=\"https://sfalexandria.substack.com/subscribe\" target=\"_blank\" rel=\"noopener\">Alexandria</a></li><li><a href=\"https://x.com/zebriez\" target=\"_blank\" rel=\"noopener\">Brie Wolfson</a> - Writing from the insider perspective of the greatest companies of our time through <a href=\"https://shop.colossus.com/subscribe\" target=\"_blank\" rel=\"noopener\">Colossus</a></li><li>Rich Zou - Writing on his takes on talent on <a href=\"https://x.com/richzou\" target=\"_blank\" rel=\"noopener\">X</a> and his <a href=\"https://richzou.com/\" target=\"_blank\" rel=\"noopener\">website</a></li></ul><p>More coming, I swear</p>"],
-          ["How to Write a CV", 'More details coming soon.'],
-          ["How to Write a Cover Letter", 'More details coming soon.'],
-          ["How to Start Networking", 'More details coming soon.'],
+           "<ul><li><a href=\"https://x.com/aadilpickle\" target=\"_blank\" rel=\"noopener\">Aadil Pickle</a> - Writing about the brilliant people in SF through <a href=\"https://sfalexandria.substack.com/subscribe\" target=\"_blank\" rel=\"noopener\">Alexandria</a></li><li><a href=\"https://x.com/zebriez\" target=\"_blank\" rel=\"noopener\">Brie Wolfson</a> - Writing from the insider perspective of the greatest companies of our time through <a href=\"https://shop.colossus.com/subscribe\" target=\"_blank\" rel=\"noopener\">Colossus</a></li><li><a href=\"https://x.com/richzou\" target=\"_blank\" rel=\"noopener\">Rich Zou</a> - Writing on his takes on talent on <a href=\"https://x.com/richzou\" target=\"_blank\" rel=\"noopener\">X</a> and his <a href=\"https://richzou.com/\" target=\"_blank\" rel=\"noopener\">website</a></li></ul><p>More coming, I swear</p>"],
           ["People to Follow for Events", 'More details coming soon.']
         ]
       },
@@ -222,6 +219,31 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') overlay.classList.remove('is-open');
     });
+    // Keep the wordmark and bio on the sky part of the hero photo. The photo
+    // is drawn full width; its hills start 27% of the way down. Slide it down
+    // just far enough that the hills begin below the text, and if the hero
+    // is then taller than the photo, pin the photo to the bottom instead.
+    (() => {
+      const hero = document.querySelector('.hero');
+      const content = document.querySelector('.hero-content');
+      const SKY = 0.27, RATIO = 920 / 736, GAP = 24;
+      function fit() {
+        const top = hero.getBoundingClientRect().top;
+        let textBottom = 0;
+        for (const el of content.children) {
+          textBottom = Math.max(textBottom, el.getBoundingClientRect().bottom - top);
+        }
+        const h = hero.offsetHeight;
+        const photoH = hero.clientWidth * RATIO;
+        let y = Math.max((h - photoH) * 0.05, textBottom + GAP - SKY * photoH);
+        if (y + photoH < h) y = h - photoH;
+        hero.style.setProperty('--photo-y', Math.round(y) + 'px');
+      }
+      new ResizeObserver(fit).observe(hero);
+      new ResizeObserver(fit).observe(content);
+      if (document.fonts) document.fonts.ready.then(fit);
+      fit();
+    })();
   </script>
 </body>
 </html>

@@ -30,10 +30,19 @@ body {
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  background-image: url('assets/bg-hero.jpg');
+  /* --photo-y is set by the script in index.html: it slides the photo down
+     until its hills start below the wordmark and bio, so the text always
+     sits on sky. Above the photo, the sky colour carries on. */
+  --photo-y: 0px;
+  background-color: var(--sky);
+  background-image:
+    linear-gradient(to bottom,
+      var(--sky) var(--photo-y),
+      var(--sky-fade) calc(var(--photo-y) + 3rem)),
+    url('assets/bg-hero.jpg');
   background-repeat: no-repeat;
-  background-position: center 5%;
-  background-size: cover;
+  background-size: auto, 100% auto;
+  background-position: center top, center var(--photo-y);
 }
 
 .hero-content {
@@ -516,22 +525,6 @@ body {
 }
 
 @media (max-width: 860px) {
-  /* The art is portrait, so cover crops it to a sliver of sky once the hero
-     narrows. Show the whole photo instead, full width along the bottom, and
-     let its own sky colour carry on above it - the sky simply continues, and
-     the hero grows tall enough (the photo is 1.25x its width) that the
-     wordmark and bio always land on sky. */
-  .hero {
-    background-color: var(--sky);
-    background-image:
-      linear-gradient(to bottom,
-        var(--sky) calc(100% - 125vw),
-        var(--sky-fade) calc(100% - 125vw + 3rem)),
-      url('assets/bg-hero.jpg');
-    background-size: auto, 100% auto;
-    background-position: center top, center bottom;
-    min-height: max(100vh, calc(63vw + 44rem));
-  }
   .hero-content {
     grid-template-columns: 1fr;
     padding-bottom: clamp(1.5rem, 6vw, 3rem);
