@@ -228,10 +228,11 @@
       const content = document.querySelector('.hero-content');
       const SKY = 0.27, RATIO = 920 / 736, GAP = 24;
       function fit() {
-        const top = hero.getBoundingClientRect().top;
+        // offsetTop/offsetHeight are in the page's own CSS pixels, so this
+        // stays right under the html zoom in style.css.
         let textBottom = 0;
         for (const el of content.children) {
-          textBottom = Math.max(textBottom, el.getBoundingClientRect().bottom - top);
+          textBottom = Math.max(textBottom, el.offsetTop + el.offsetHeight);
         }
         const h = hero.offsetHeight;
         const photoH = hero.clientWidth * RATIO;
