@@ -542,8 +542,17 @@ body {
   }
 }
 
-.bio a {
+.bio a,
+.bio-link {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.bio-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
 }
