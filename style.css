@@ -60,6 +60,16 @@ body {
   padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.5rem, 6vw, 5rem) 0;
 }
 
+.last-updated {
+  position: absolute;
+  top: clamp(0.9rem, 2vw, 1.5rem);
+  right: clamp(1.5rem, 2.5vw, 2rem);
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
 .name {
   margin: 0;
   font-family: var(--font-display);
